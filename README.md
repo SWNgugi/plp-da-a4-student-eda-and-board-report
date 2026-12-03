@@ -35,3 +35,19 @@
 
 ## Board Summary
 Duka Electronics earned KES 71.8 million from 1,000 orders in the first half of 2026. Two things carry the business: laptops bring in 58% of revenue, and the Nairobi branch earns 36%, almost twice as much as Mombasa in second place. Revenue peaked in April at KES 13.5 million, then fell 19% to KES 10.9 million in June. Laptops explain 94% of that drop: laptop revenue went from KES 8.1 million to KES 5.7 million, while all other products together barely changed (KES 5.4 million to KES 5.2 million). Online orders are worth as much as in-store orders, about KES 71,000 each, and already make up 32% of orders. Our advice is simple: protect what works. We recommend three priorities for the second half. First, protect laptop stock and promote laptops in slower months. Second, keep Nairobi well served. Third, grow online sales, which carry no penalty on order value.
+
+## Where to find each deliverable
+- `student_eda.ipynb` has one heading per EDA step: Structure (Task 1), Univariate (Tasks 2 and 3, including `average_score` and `performance_band`), Bivariate (Tasks 4 and 5, correlation matrix and group comparisons), Multivariate (Task 6, pivot tables), Hypotheses (Task 7, trend line), then Findings, Recommendations and Limitations.
+- `figures/` holds `hist_study_hours.png`, `corr_heatmap.png`, `bar_at_risk_by_county.png`, `box_score_by_school_type.png`, `scatter_trend_study_hours.png`, plus `before.png` and `after.png` from the chart makeover.
+- `board_report.ipynb` has the storyboard (audience, decision, Big Idea, SCR) first, then the chart code, the makeover and the one-page report, which is saved as `reports/duka_board_report.png`.
+
+## Task 6 and Task 7 results
+- **Pivot tables (school-type gap):** the Private minus Public gap in average score is 6.20, 6.35 and 4.72 points across the attendance bands (below 70%, 70-85%, 85% and above), and 5.69, 7.80, 5.00 and 3.59 points across the four study-hour quartiles. It is positive in all seven groups.
+- **Trend line (np.polyfit):** average_score = 61.26 + 2.12 x study_hours, with R-squared 0.50. On average, one more study hour goes with 2.12 more points. Limitation: this is an association from one snapshot, not proof that extra study hours raise an individual learner's score, and the line is least reliable above about 12 hours, where only 29 learners are observed.
+
+## Recommendations
+1. **Target the programme by attendance and study habits, not by county or gender.** Screen for attendance below 70% or fewer than 3 study hours (the lowest quartile, up to 2.9 hours). This reaches 86.9% of At Risk learners with 39.0% of the learner population, and the 50 learners in both groups are 60% At Risk.
+2. **Prioritise public schools within that group.** 94 of the 99 At Risk learners are in public schools, and the 337 flagged public-school learners contain 81.8% of all At Risk learners (an At Risk rate of 24.0%). Pilot with a comparison group so the effect can be measured before scaling.
+
+## Limitations
+These results are associations from a single snapshot of 1,200 learners, not proof of cause and effect: home support, motivation and prior attainment are not recorded. The school-type gap may reflect which families choose private schools rather than what the schools do. Study hours have no stated unit or period, the straight-line fit explains only half of the variation (R-squared 0.50), and a few scores are capped at 100. Some subgroups are small (for example, 61 private learners with attendance below 70%), and county differences are small enough to be explained by chance.
